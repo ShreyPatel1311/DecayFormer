@@ -1,0 +1,20 @@
+# DecayFormer on Na-ion cond401 and cond402, with early-stopping patience 50.
+# Everything else is as in decayformer.txt. On these two folds validation MAPE
+# stays flat from about epoch 3 to 30, and patience 30 can stop training on that
+# plateau; the released models for both folds were trained with patience 50.
+#
+#   python scripts/cloud/vast_fleet.py run scripts/cloud/fleets/decayformer_patience50.txt
+RUNSET=decayformer-p50
+MODEL=DecayFormer
+PREFIX=results/decayformer
+LR=0.0005
+BATCH=64
+NGPU=1
+PATIENCE=50
+UPLOAD_WEIGHTS=1
+SYNC_EVERY=900
+QUERY=num_gpus=1 gpu_name in [RTX_3090,RTX_4090,RTX_A5000,RTX_A6000] cpu_ram>=60 disk_space>=300 reliability>=0.98 inet_down>=500 direct_port_count>=1 cuda_vers>=12.1 rentable=true verified=true
+MAX_DPH=0.70
+
+NA-ion/cond401
+NA-ion/cond402

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "decayformer"
+version = "1.0.0"
+description = "A compact hybrid state space / attention model for forecasting battery SOH trajectories from early cycles"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.1",
+    "numpy",
+    "safetensors",
+    "huggingface_hub>=0.23",
+]
+
+[project.optional-dependencies]
+notebooks = ["jupyter", "matplotlib", "pandas"]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,40 @@
+# DecayFormer on 20 of the 22 BatteryLife folds, one box per fold. Together with
+# decayformer_patience50.txt (Na-ion cond401 and cond402) this reproduces the
+# 22 released models.
+#
+#   python scripts/cloud/vast_fleet.py run scripts/cloud/fleets/decayformer.txt
+#
+# One configuration for every fold: learning rate 5e-4, batch 64 per GPU of the
+# 2-GPU recipe (train_fold.sh doubles it to 128 on one GPU), up to 300 epochs,
+# early-stopping patience 30, fp16, each fold's own seed.
+RUNSET=decayformer
+MODEL=DecayFormer
+PREFIX=results/decayformer
+LR=0.0005
+BATCH=64
+NGPU=1
+UPLOAD_WEIGHTS=1
+SYNC_EVERY=900
+QUERY=num_gpus=1 gpu_name in [RTX_3090,RTX_4090,RTX_A5000,RTX_A6000] cpu_ram>=60 disk_space>=300 reliability>=0.98 inet_down>=500 direct_port_count>=1 cuda_vers>=12.1 rentable=true verified=true
+MAX_DPH=0.70
+
+Li_ion/seed2021
+Li_ion/seed42
+Li_ion/seed2024
+ZN-coin/seed2021
+ZN-coin/seed42
+ZN-coin/seed2024
+NA-ion/cond400
+NA-ion/cond403
+NA-ion/cond404
+NA-ion/cond405
+NA-ion/cond406
+NA-ion/cond407
+NA-ion/cond408
+NA-ion/cond409
+NA-ion/cond410
+NA-ion/cond411
+CALB/cond396
+CALB/cond397
+CALB/cond398
+CALB/cond399
