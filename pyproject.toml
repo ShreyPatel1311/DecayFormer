@@ -7,6 +7,7 @@ name = "decayformer"
 version = "1.0.0"
 description = "A compact hybrid state space / attention model for forecasting battery SOH trajectories from early cycles"
 readme = "README.md"
+license = {text = "MIT"}
 requires-python = ">=3.10"
 dependencies = [
     "torch>=2.1",
@@ -14,6 +15,10 @@ dependencies = [
     "safetensors",
     "huggingface_hub>=0.23",
 ]
+
+[project.urls]
+Repository = "https://github.com/ShreyPatel1311/DecayFormer"
+Weights = "https://huggingface.co/Godseye1311/DecayFormer"
 
 [project.optional-dependencies]
 notebooks = ["jupyter", "matplotlib", "pandas"]

@@ -160,6 +160,10 @@ pip install -e ".[dev]"
 pytest                                   # BMF_REPO=<checkout> also runs the resume-patch test
 ```
 
+## License
+
+Code: [MIT](LICENSE). The released weights on the Hugging Face Hub are under the same license. BatteryMFormer's code and the BatteryLife data, which the scripts fetch at run time, keep their own terms.
+
 ## References
 
 - R. Tan et al. BatteryLife: A comprehensive dataset and benchmark for battery life prediction. KDD 2025.
