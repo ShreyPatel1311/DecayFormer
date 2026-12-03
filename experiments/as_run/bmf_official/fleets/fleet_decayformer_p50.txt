@@ -1,0 +1,28 @@
+# DecayFormer (HXM) rerun of the folds that did not reproduce, with early
+# stopping patience 50 instead of their 30. Everything else as in
+# fleet_decayformer.txt.
+#
+#   python scripts/bmf_official/vast_fleet.py run scripts/bmf_official/fleet_decayformer_p50.txt
+#
+# ANALYSIS ONLY. These folds were chosen because their patience-30 test MAPE
+# missed the published official_22fold value by more than 0.1:
+#   NA-ion/cond401  1.861 vs 1.260   (stopped at epoch 73, best 43)
+#   NA-ion/cond402  1.529 vs 0.897   (stopped at epoch 33, best 3)
+# Selecting folds by test score, and changing the recipe only for them, means
+# these numbers must not be reported next to the patience-30 folds or in
+# Table 1. They exist to get weights that trained past Na-ion's validation
+# plateau (epochs ~3-30) for the mechanistic analysis.
+RUNSET=dfm1p50
+MODEL=HXM
+PREFIX=results/decayformer_weights_p50
+LR=0.0005
+BATCH=64
+NGPU=1
+PATIENCE=50
+UPLOAD_WEIGHTS=1
+SYNC_EVERY=900
+QUERY=num_gpus=1 gpu_name in [RTX_3090,RTX_4090,RTX_A5000,RTX_A6000] cpu_ram>=60 disk_space>=300 reliability>=0.98 inet_down>=500 direct_port_count>=1 cuda_vers>=12.1 rentable=true verified=true
+MAX_DPH=0.70
+
+NA-ion/cond401
+NA-ion/cond402
