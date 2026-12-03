@@ -7,3 +7,7 @@ __pycache__/
 logs/
 released_eval/
 work/
+
+# kept local: secondary benchmark in progress (4.6 GB), manuscript
+benchmarks/batteryml/
+DecayFormer.pdf

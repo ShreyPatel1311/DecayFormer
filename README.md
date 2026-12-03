@@ -49,8 +49,14 @@ Per fold:
 AdamW, learning rate 5e-4 with a constant schedule, batch 128 (one GPU, equal to
 BatteryMFormer's 2 x 64 recipe), up to 300 epochs with early stopping on
 validation MAPE, fp16, and each fold's own seed. The only per-fold difference is
-the early-stopping patience: 50 for Na-ion cond401 and cond402, whose validation
-MAPE stays flat for the first ~30 epochs, and 30 for every other fold.
+the early-stopping patience: 50 for Na-ion cond401 and cond402 and 30 for every
+other fold. Those two folds were retrained because their test MAPE at patience 30
+(1.861 and 1.529) was well above that of an earlier run, so their released models
+were selected with knowledge of the test error; with the patience-30 models the
+Na-ion row is 1.026 ± 0.405.
+
+**Three seeds, ablations and external data** are in [`results/`](results/README.md), as per-run CSV files with
+the tables generated from them in [`results/TABLES.md`](results/TABLES.md).
 
 The weights are on the Hugging Face Hub:
 [Godseye1311/DecayFormer](https://huggingface.co/Godseye1311/DecayFormer).
@@ -66,6 +72,9 @@ src/decayformer/
 scripts/pipeline/          BatteryMFormer setup, data preparation, training and evaluation of one fold
 scripts/cloud/             unattended training on rented GPUs (vast.ai), one box per fold
 baselines/                 BatteryMFormer, IC2ML and CPMLP runners
+benchmarks/                external data, few-shot, seed ensembles, efficiency
+results/                   per-run results and the tables generated from them
+experiments/as_run/        the training code and run lists that produced the results
 notebooks/                 reproducibility notebooks
 tests/                     unit tests
 ```
@@ -143,7 +152,9 @@ python scripts/cloud/vast_fleet.py run scripts/cloud/fleets/decayformer_patience
 BatteryMFormer, IC2ML and CPMLP are run with the implementations and recipes
 released in BatteryMFormer's repository, fetched at commit `febe174`; their code
 is not included here. BatteryMFormer uses its own per-fold tuned configuration,
-and IC2ML and CPMLP their fixed recipes; every baseline uses the fold's own seed.
+and IC2ML and CPMLP their fixed recipes (at most 250 epochs, patience 50, against 300
+and 30 for DecayFormer and BatteryMFormer). Every baseline uses the fold's own seed, or
+`SEED=1`, `2`, `3` for the three-seed table.
 
 ```bash
 FOLD=Li_ion/seed2024 GPUS=0,1 bash baselines/train_batterymformer.sh
