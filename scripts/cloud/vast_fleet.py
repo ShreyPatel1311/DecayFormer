@@ -148,7 +148,7 @@ class Fleet:
         if t in self.done_cache:
             return True
         try:
-            ok = self.hf.file_exists(os.environ["HF_DATA_REPO"], f"{self.cfg['PREFIX']}/{t}/DONE", repo_type="dataset")
+            ok = self.hf.file_exists(os.environ["HF_DATA_REPO"], f"{self.cfg['PREFIX']}/{t}/DONE", repo_type=os.environ.get("HF_REPO_TYPE", "dataset"))
         except Exception as e:
             log(f"could not check DONE for {t}: {type(e).__name__}")
             return False

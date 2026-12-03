@@ -1,0 +1,13 @@
+# batterymformer on the 3 Li-ion folds only, weights kept (for zero-shot tests on new datasets).
+#   HF_DATA_REPO=Godseye1311/DecayFormer HF_REPO_TYPE=model python scripts/cloud/vast_fleet.py run scripts/cloud/fleets/batterymformer_liion_weights.txt
+MODEL=BatteryMFormer
+NGPU=2
+SYNC_EVERY=900
+QUERY=num_gpus=2 gpu_name=RTX_3090 cpu_ram>=60 disk_space>=300 reliability>=0.98 inet_down>=500 direct_port_count>=1 cuda_vers>=12.1 rentable=true verified=true
+RUNSET=batli
+PREFIX=baselines/batterymformer_liion
+UPLOAD_WEIGHTS=1
+
+Li_ion/seed2021
+Li_ion/seed42
+Li_ion/seed2024

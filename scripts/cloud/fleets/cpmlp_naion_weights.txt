@@ -1,0 +1,22 @@
+# CPMLP on the 12 Na-ion folds, weights kept (for zero-shot tests on external Na-ion data).
+#   HF_DATA_REPO=Godseye1311/DecayFormer HF_REPO_TYPE=model python scripts/cloud/vast_fleet.py run scripts/cloud/fleets/cpmlp_naion_weights.txt
+MODEL=CPMLP
+NGPU=2
+SYNC_EVERY=900
+QUERY=num_gpus=2 gpu_name=RTX_3090 cpu_ram>=60 disk_space>=300 reliability>=0.98 inet_down>=500 direct_port_count>=1 cuda_vers>=12.1 rentable=true verified=true
+RUNSET=cpmna
+PREFIX=baselines/cpmlp_naion
+UPLOAD_WEIGHTS=1
+
+NA-ion/cond400
+NA-ion/cond401
+NA-ion/cond402
+NA-ion/cond403
+NA-ion/cond404
+NA-ion/cond405
+NA-ion/cond406
+NA-ion/cond407
+NA-ion/cond408
+NA-ion/cond409
+NA-ion/cond410
+NA-ion/cond411

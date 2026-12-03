@@ -37,6 +37,9 @@ if [ "$NPROC" = 1 ] && [ "${MATCH_2GPU_BATCH:-1}" = 1 ]; then
   batch_size=$((batch_size * 2))
 fi
 stride=$kernel_size                                    # "stride = kernel" (their table)
+# SPLIT_OVERRIDE (path under data_provider/split_json/) swaps in another split
+# file for the same fold, e.g. a few-shot subset of its training cells.
+split="${SPLIT_OVERRIDE:-$split}"
 split_json_path=./data_provider/split_json/$split
 split_tag=$(basename "$split_json_path" .json)
 CKPT="${OUT_ROOT:-$BMF_REPO/checkpoints}/${MODEL}_${dataset}_${split_tag}_seed${seed}"

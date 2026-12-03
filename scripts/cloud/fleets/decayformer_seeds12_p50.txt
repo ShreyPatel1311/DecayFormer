@@ -1,0 +1,19 @@
+# DecayFormer: training seeds 1 and 2, one box per run, (fold's own split) on its BatteryLife folds, weights kept.
+# Same recipe as the released seed; the @N suffix overrides only the training seed.
+#   HF_DATA_REPO=Godseye1311/DecayFormer HF_REPO_TYPE=model python scripts/cloud/vast_fleet.py run scripts/cloud/fleets/decayformer_seeds12_p50.txt
+MODEL=DecayFormer
+RUNSET=dfrp
+PREFIX=seeds/decayformer
+LR=0.0005
+BATCH=64
+NGPU=1
+QUERY=num_gpus=1 gpu_name in [RTX_3090,RTX_4090,RTX_A5000,RTX_A6000] cpu_ram>=60 disk_space>=300 reliability>=0.98 inet_down>=500 direct_port_count>=1 cuda_vers>=12.1 rentable=true verified=true
+MAX_DPH=0.70
+PATIENCE=50
+SYNC_EVERY=900
+UPLOAD_WEIGHTS=1
+
+NA-ion/cond401@1
+NA-ion/cond402@1
+NA-ion/cond401@2
+NA-ion/cond402@2

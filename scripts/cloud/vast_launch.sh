@@ -27,7 +27,7 @@ T=180 S 'mkdir -p /workspace/decayformer && tar xf - -C /workspace/decayformer' 
   tar cf - -C "$ROOT" --exclude __pycache__ src scripts baselines)
 printf %s "$HF_TOKEN" | S 'mkdir -p ~/.cache/huggingface && umask 077 && cat > ~/.cache/huggingface/token'
 {
-  for v in FOLDS MODEL HF_DATA_REPO; do printf '%s=%q\n' "$v" "${!v}"; done
+  for v in FOLDS MODEL HF_DATA_REPO HF_REPO_TYPE; do printf '%s=%q\n' "$v" "${!v}"; done
   printf 'RESULTS_PREFIX=%q\n' "$PREFIX"
   for v in LR BATCH PATIENCE UPLOAD_WEIGHTS SYNC_EVERY NGPU; do printf '%s=%q\n' "$v" "${!v:-}"; done
 } | S 'cat > /workspace/decayformer/run.env'
