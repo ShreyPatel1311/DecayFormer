@@ -1,7 +1,8 @@
 # Results
 
 `TABLES.md` is generated from the CSV files by `make_tables.py`
-(`python results/make_tables.py > results/TABLES.md`); nothing in it is typed by hand.
+(`python results/make_tables.py > results/TABLES.md`); nothing in it is typed by hand. The table functions are in `tables.py`, shared with the notebooks, and `tables.py` holds
+the values printed in the paper for comparison only.
 
 | File | Contents |
 |---|---|

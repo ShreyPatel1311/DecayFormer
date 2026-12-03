@@ -97,9 +97,19 @@ model = load_fold("Na-ion/cond400")     # any of the 22 folds: see decayformer.F
 trajectory = model(x, mask, soh, cycle_feats)   # [B, 5000] normalised SOH
 ```
 
-### Reproduce the results table (notebooks)
+### Notebooks
 
-The notebooks run the released weights through BatteryMFormer's own pipeline, so
+| Notebook | Reproduces | Needs |
+|---|---|---|
+| [`04_table1`](notebooks/04_table1.ipynb) | Table 1, all four models | saved results; GPUs only to retrain |
+| [`05_table2_ablations`](notebooks/05_table2_ablations.ipynb) | Table 2, ablations | saved results; GPU only to retrain |
+| [`06_table3_cross_dataset`](notebooks/06_table3_cross_dataset.ipynb) | Table 3, WZU and Klick | saved results; GPU and raw data to re-evaluate |
+
+Notebooks 4 to 6 rebuild each table from the result of every run and check each cell against the
+paper (`pip install -e ".[notebooks]"`). Retraining goes through
+[`scripts/pipeline/reproduce.py`](scripts/pipeline/reproduce.py).
+
+Notebooks 1 to 3 run the released weights through BatteryMFormer's own pipeline, so
 the data loader, targets and metric are exactly those used for every model. They
 need Linux, a CUDA GPU and about 300 GB of disk.
 
@@ -108,7 +118,7 @@ need Linux, a CUDA GPU and about 300 GB of disk.
    downloads BatteryLife v11 and runs their data pipeline (about an hour), and
    registers DecayFormer in their pipeline.
 2. [`notebooks/02_evaluate_released_weights.ipynb`](notebooks/02_evaluate_released_weights.ipynb):
-   evaluates all 22 released models and compares each with the table above.
+   evaluates all 22 released models and compares each with the table above (not the paper's Table 1).
 3. [`notebooks/03_forecast_cells.ipynb`](notebooks/03_forecast_cells.ipynb):
    plots forecasts against measured trajectories for the test cells of one fold.
 
