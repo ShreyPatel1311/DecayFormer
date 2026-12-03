@@ -55,7 +55,7 @@ other fold. Those two folds were retrained because their test MAPE at patience 3
 were selected with knowledge of the test error; with the patience-30 models the
 Na-ion row is 1.026 ± 0.405.
 
-**Three seeds, ablations and external data** are in [`results/`](results/README.md), as per-run CSV files with
+**Baselines, seeds, ablations and external data** are in [`results/`](results/README.md), as per-run CSV files with
 the tables generated from them in [`results/TABLES.md`](results/TABLES.md).
 
 The weights are on the Hugging Face Hub:
@@ -72,9 +72,10 @@ src/decayformer/
 scripts/pipeline/          BatteryMFormer setup, data preparation, training and evaluation of one fold
 scripts/cloud/             unattended training on rented GPUs (vast.ai), one box per fold
 baselines/                 BatteryMFormer, IC2ML and CPMLP runners
-benchmarks/                external data, few-shot, seed ensembles, efficiency
-results/                   per-run results and the tables generated from them
-experiments/as_run/        the training code and run lists that produced the results
+benchmarks/zeroshot/       cross dataset evaluation on WZU and Klick
+ablations/                 variants of the ablation table
+figures/                   figures on the master curve head
+results/                   per-run results and the script that makes the tables
 notebooks/                 reproducibility notebooks
 tests/                     unit tests
 ```

@@ -69,41 +69,13 @@ DecayFormer against each baseline, paired over folds (Wilcoxon only where there 
 | CPMLP | 2.565 ± 0.090 | 3.434 ± 1.906 | 1.366 ± 0.479 | 7.526 ± 1.549 |
 | IC2ML | 2.692 ± 0.265 | 2.361 ± 1.297 | 1.944 ± 0.789 | 6.172 ± 0.615 |
 
-## Few-shot Li-ion to Na-ion (DecayFormer, 12 folds)
-
-| k cells | fine-tuned | from scratch | fine-tuned lower on | p |
-|---|---|---|---|---|
-| 1 | 2.317 | 2.432 | 5/12 | 0.850 |
-| 2 | 1.807 | 1.761 | 6/12 | 0.850 |
-| 4 | 1.787 | 1.869 | 8/12 | 0.424 |
-| 8 | 1.350 | 1.403 | 3/12 | 0.424 |
-
 ## External data, no target data used (mean ± std over source fold models)
 
 | Evaluation | Model | MAPE |
 |---|---|---|
-| crosschem_li2na | BatteryMFormer | 17.037 ± 2.290 (n=24) |
-| crosschem_li2na | CPMLP | 17.558 ± 6.884 (n=36) |
-| crosschem_li2na | DecayFormer | 6.558 ± 0.702 (n=36) |
-| crosschem_li2na | IC2ML | 6.593 ± 3.266 (n=36) |
 | zeroshot_naion | CPMLP | 13.376 ± 0.057 (n=12) |
 | zeroshot_naion | DecayFormer | 10.698 ± 2.224 (n=12) |
 | zeroshot_naion | IC2ML | 15.025 ± 0.133 (n=12) |
 | zeroshot_wzu | CPMLP | 23.640 ± 0.216 (n=3) |
 | zeroshot_wzu | DecayFormer | 6.396 ± 0.600 (n=3) |
 | zeroshot_wzu | IC2ML | 24.756 ± 0.760 (n=3) |
-
-## Seed ensembles (3 members)
-
-| Model | Domain | one run | ensemble | 90% interval coverage | CRPS |
-|---|---|---|---|---|---|
-| BatteryMFormer | Li-ion | 2.314 | 2.203 | 0.45 | 0.017 |
-| CPMLP | Li-ion | 2.564 | 2.497 | 0.34 | 0.020 |
-| CPMLP | Na-ion | 1.393 | 1.334 | 0.28 | 0.010 |
-| CPMLP | Zn-ion | 7.395 | 7.152 | 0.33 | 0.062 |
-| DecayFormer | Li-ion | 2.282 | 2.204 | 0.36 | 0.017 |
-| DecayFormer | Na-ion | 0.980 | 0.953 | 0.28 | 0.007 |
-| DecayFormer | Zn-ion | 7.031 | 6.902 | 0.23 | 0.067 |
-| IC2ML | Li-ion | 2.634 | 2.538 | 0.41 | 0.020 |
-| IC2ML | Na-ion | 1.931 | 1.910 | 0.07 | 0.015 |
-| IC2ML | Zn-ion | 7.038 | 6.878 | 0.28 | 0.061 |

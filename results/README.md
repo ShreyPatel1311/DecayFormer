@@ -6,9 +6,7 @@
 | File | Contents |
 |---|---|
 | `per_run.csv` | One row per training run: experiment, model, domain, fold, training seed, test MAPE, RMSE, MAE |
-| `cross_dataset.csv` | Source-trained models on external or other-chemistry data, no target data used |
-| `fewshot.csv` | Li-ion to Na-ion fine-tuning against training from scratch, k = 1, 2, 4, 8 cells |
-| `uncertainty.csv` | Three-seed ensembles, per fold |
+| `cross_dataset.csv` | Fold models on WZU and Klick, no target data used |
 
 `experiment` in `per_run.csv`:
 
@@ -33,8 +31,3 @@
   than the runs it is compared with.
 - **The free-form head also drops the starting-SOH anchor**, so that ablation removes the master
   curve head as a whole. It was not run on CALB.
-- **Seed-ensemble intervals are not calibrated**: nominal 90% intervals cover far less.
-- **End-of-life metrics** produced by `benchmarks/uncertainty` are left out of `uncertainty.csv`: the
-  crossing rule used is not valid for curves that approach the threshold without crossing it.
-- **Cross-chemistry and few-shot transfer** (Li-ion to Na-ion) gave no benefit and are included
-  as negative results.

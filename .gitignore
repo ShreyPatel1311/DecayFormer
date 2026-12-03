@@ -11,3 +11,12 @@ work/
 # kept local: secondary benchmark in progress (4.6 GB), manuscript
 benchmarks/batteryml/
 DecayFormer.pdf
+# exploratory, not part of the paper
+benchmarks/efficiency/
+benchmarks/fewshot/
+benchmarks/uncertainty/
+benchmarks/zeroshot/run_crosschem.py
+results/fewshot.csv
+results/uncertainty.csv
+scripts/cloud/fleets/*seeds12*.txt
+scripts/cloud/fleets/batterymformer_liion_weights.txt

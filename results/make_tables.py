@@ -64,22 +64,9 @@ for d in DOM:
 print("\n## Single run per fold, all models\n\n| Model | " + " | ".join(LAB[d] for d in DOM) + " |\n|---|" + "---|" * len(DOM))
 for m in M:
     print(f"| {m} | " + " | ".join(ms(fm(folds("single_run", m, d))) for d in DOM) + " |")
-print("\n## Few-shot Li-ion to Na-ion (DecayFormer, 12 folds)\n\n| k cells | fine-tuned | from scratch | fine-tuned lower on | p |\n|---|---|---|---|---|")
-fs = {(r["mode"], int(r["k"]), r["fold"]): float(r["mape"]) for r in rows("fewshot.csv")}
-for k in (1, 2, 4, 8):
-    F = sorted({f for (_, kk, f) in fs if kk == k})
-    a, b = np.array([fs["ft", k, f] for f in F]), np.array([fs["scratch", k, f] for f in F])
-    print(f"| {k} | {a.mean():.3f} | {b.mean():.3f} | {(a < b).sum()}/{len(F)} | {wilcoxon(a, b).pvalue:.3f} |")
 print("\n## External data, no target data used (mean ± std over source fold models)\n\n| Evaluation | Model | MAPE |\n|---|---|---|")
 g = defaultdict(list)
 for r in rows("cross_dataset.csv"):
     g[r["evaluation"], r["model__source_fold"].split("__")[0]].append(float(r["mape"]))
 for (e, m), v in sorted(g.items()):
     print(f"| {e} | {m} | {ms(v) if len(v) > 1 else f'{v[0]:.3f}'} (n={len(v)}) |")
-print("\n## Seed ensembles (3 members)\n\n| Model | Domain | one run | ensemble | 90% interval coverage | CRPS |\n|---|---|---|---|---|---|")
-u = defaultdict(list)
-for r in rows("uncertainty.csv"):
-    u[r["model"], r["fold"].split("/")[0]].append(r)
-for (m, d), v in sorted(u.items()):
-    q = lambda k: np.mean([float(r[k]) for r in v])
-    print(f"| {m.replace('HXM', 'DecayFormer')} | {LAB[d]} | {q('mape_member'):.3f} | {q('mape_ens'):.3f} | {q('cov@90'):.2f} | {q('crps'):.3f} |")
