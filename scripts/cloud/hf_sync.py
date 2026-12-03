@@ -31,6 +31,7 @@ from pathlib import Path
 from huggingface_hub import HfApi, snapshot_download
 
 REPO = os.environ["HF_DATA_REPO"]
+RTYPE = os.environ.get("HF_REPO_TYPE", "dataset")   # "model" to write to a model repo
 PREFIX = os.environ.get("RESULTS_PREFIX", "results/official").rstrip("/")
 api = HfApi()
 SNAP_SUFFIXES = (".resume", ".resume.old")
@@ -78,7 +79,7 @@ def usable(root: Path):
 
 # ---------------------------------------------------------------- commands
 def cmd_done(tag):
-    ok = retry(lambda: api.file_exists(REPO, f"{base(tag)}/DONE", repo_type="dataset"), "check DONE")
+    ok = retry(lambda: api.file_exists(REPO, f"{base(tag)}/DONE", repo_type=RTYPE), "check DONE")
     return 0 if ok else 1
 
 
@@ -105,14 +106,14 @@ def cmd_clean(root):
 def cmd_pull(tag, root):
     root = Path(root)
     pre = f"{base(tag)}/inflight/"
-    files = retry(lambda: [f for f in api.list_repo_files(REPO, repo_type="dataset") if f.startswith(pre)],
+    files = retry(lambda: [f for f in api.list_repo_files(REPO, repo_type=RTYPE) if f.startswith(pre)],
                   "list inflight")
     if not files:
         log(f"{tag}: nothing in flight on the Hub; starting fresh")
         return 0
     tmp = root.parent / (root.name + ".pull")
     shutil.rmtree(tmp, ignore_errors=True)
-    retry(lambda: snapshot_download(REPO, repo_type="dataset", allow_patterns=[pre + "*"], local_dir=str(tmp)),
+    retry(lambda: snapshot_download(REPO, repo_type=RTYPE, allow_patterns=[pre + "*"], local_dir=str(tmp)),
           "download inflight")
     src = tmp / pre
     if not usable(src):
@@ -157,7 +158,7 @@ def cmd_push_inflight(tag, root):
         if not _stage_consistent(root, stage):
             log(f"{tag}: snapshot kept changing during copy; skipping this sync")
             return 0
-        retry(lambda: api.upload_folder(repo_id=REPO, repo_type="dataset", folder_path=str(stage),
+        retry(lambda: api.upload_folder(repo_id=REPO, repo_type=RTYPE, folder_path=str(stage),
                                         path_in_repo=f"{base(tag)}/inflight",
                                         commit_message=f"inflight {tag}"), "upload inflight")
     log(f"{tag}: in-flight state synced")
@@ -184,13 +185,13 @@ def cmd_push_final(tag, ckpt):
         for p in files:
             shutil.copy2(p, stage / p.name)
         want = {p.name: p.stat().st_size for p in stage.iterdir()}
-        retry(lambda: api.upload_folder(repo_id=REPO, repo_type="dataset", folder_path=str(stage),
+        retry(lambda: api.upload_folder(repo_id=REPO, repo_type=RTYPE, folder_path=str(stage),
                                         path_in_repo=base(tag), commit_message=f"results {tag}"),
               "upload results")
 
     def listed():
         return {Path(e.path).name: getattr(e, "size", None)
-                for e in api.list_repo_tree(REPO, path_in_repo=base(tag), repo_type="dataset")}
+                for e in api.list_repo_tree(REPO, path_in_repo=base(tag), repo_type=RTYPE)}
     have = retry(listed, "verify results")
     bad = {n: (s, have.get(n)) for n, s in want.items() if have.get(n) != s}
     if bad:
@@ -200,11 +201,11 @@ def cmd_push_final(tag, ckpt):
     done = {"tag": tag, "utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "host": socket.gethostname(), "files": want, "resumed": resumed.strip().splitlines()}
     retry(lambda: api.upload_file(path_or_fileobj=json.dumps(done, indent=1).encode(), repo_id=REPO,
-                                  repo_type="dataset", path_in_repo=f"{base(tag)}/DONE",
+                                  repo_type=RTYPE, path_in_repo=f"{base(tag)}/DONE",
                                   commit_message=f"done {tag}"), "write DONE")
     def drop():
         try:
-            api.delete_folder(path_in_repo=f"{base(tag)}/inflight", repo_id=REPO, repo_type="dataset",
+            api.delete_folder(path_in_repo=f"{base(tag)}/inflight", repo_id=REPO, repo_type=RTYPE,
                               commit_message=f"drop inflight {tag}")
         except Exception as e:
             if "404" not in str(e) and "Not Found" not in str(e):   # already gone is fine

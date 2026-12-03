@@ -31,7 +31,7 @@ REPO="$(cd "$HERE/../.." && pwd)"; P="$REPO/scripts/pipeline"
 [ "${SETUP_ONLY:-0}" = 1 ] || : "${FOLDS:?space-separated fold ids from folds.py}"
 MODEL="${MODEL:-DecayFormer}"; RESULTS_PREFIX="${RESULTS_PREFIX:-results/official}"
 SYNC_EVERY="${SYNC_EVERY:-900}"
-export HF_DATA_REPO RESULTS_PREFIX UPLOAD_WEIGHTS="${UPLOAD_WEIGHTS:-}" HF_HUB_DISABLE_PROGRESS_BARS=1
+export HF_DATA_REPO HF_REPO_TYPE="${HF_REPO_TYPE:-dataset}" RESULTS_PREFIX UPLOAD_WEIGHTS="${UPLOAD_WEIGHTS:-}" HF_HUB_DISABLE_PROGRESS_BARS=1
 log() { echo "[$(date +%T)] $*"; }
 retry() {  # retry <tries> <base delay s> cmd...
   local n=$1 d=$2 i; shift 2

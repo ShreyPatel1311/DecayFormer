@@ -49,8 +49,14 @@ Per fold:
 AdamW, learning rate 5e-4 with a constant schedule, batch 128 (one GPU, equal to
 BatteryMFormer's 2 x 64 recipe), up to 300 epochs with early stopping on
 validation MAPE, fp16, and each fold's own seed. The only per-fold difference is
-the early-stopping patience: 50 for Na-ion cond401 and cond402, whose validation
-MAPE stays flat for the first ~30 epochs, and 30 for every other fold.
+the early-stopping patience: 50 for Na-ion cond401 and cond402 and 30 for every
+other fold. Those two folds were retrained because their test MAPE at patience 30
+(1.861 and 1.529) was well above that of an earlier run, so their released models
+were selected with knowledge of the test error; with the patience-30 models the
+Na-ion row is 1.026 ± 0.405.
+
+**Baselines, seeds, ablations and external data** are in [`results/`](results/README.md), as per-run CSV files with
+the tables generated from them in [`results/TABLES.md`](results/TABLES.md).
 
 The weights are on the Hugging Face Hub:
 [Godseye1311/DecayFormer](https://huggingface.co/Godseye1311/DecayFormer).
@@ -66,6 +72,10 @@ src/decayformer/
 scripts/pipeline/          BatteryMFormer setup, data preparation, training and evaluation of one fold
 scripts/cloud/             unattended training on rented GPUs (vast.ai), one box per fold
 baselines/                 BatteryMFormer, IC2ML and CPMLP runners
+benchmarks/zeroshot/       cross dataset evaluation on WZU and Klick
+ablations/                 variants of the ablation table
+figures/                   figures on the master curve head
+results/                   per-run results and the script that makes the tables
 notebooks/                 reproducibility notebooks
 tests/                     unit tests
 ```
@@ -87,9 +97,19 @@ model = load_fold("Na-ion/cond400")     # any of the 22 folds: see decayformer.F
 trajectory = model(x, mask, soh, cycle_feats)   # [B, 5000] normalised SOH
 ```
 
-### Reproduce the results table (notebooks)
+### Notebooks
 
-The notebooks run the released weights through BatteryMFormer's own pipeline, so
+| Notebook | Reproduces | Needs |
+|---|---|---|
+| [`04_table1`](notebooks/04_table1.ipynb) | Table 1, all four models | saved results; GPUs only to retrain |
+| [`05_table2_ablations`](notebooks/05_table2_ablations.ipynb) | Table 2, ablations | saved results; GPU only to retrain |
+| [`06_table3_cross_dataset`](notebooks/06_table3_cross_dataset.ipynb) | Table 3, WZU and Klick | saved results; GPU and raw data to re-evaluate |
+
+Notebooks 4 to 6 rebuild each table from the result of every run and check each cell against the
+paper (`pip install -e ".[notebooks]"`). Retraining goes through
+[`scripts/pipeline/reproduce.py`](scripts/pipeline/reproduce.py).
+
+Notebooks 1 to 3 run the released weights through BatteryMFormer's own pipeline, so
 the data loader, targets and metric are exactly those used for every model. They
 need Linux, a CUDA GPU and about 300 GB of disk.
 
@@ -98,7 +118,7 @@ need Linux, a CUDA GPU and about 300 GB of disk.
    downloads BatteryLife v11 and runs their data pipeline (about an hour), and
    registers DecayFormer in their pipeline.
 2. [`notebooks/02_evaluate_released_weights.ipynb`](notebooks/02_evaluate_released_weights.ipynb):
-   evaluates all 22 released models and compares each with the table above.
+   evaluates all 22 released models and compares each with the table above (not the paper's Table 1).
 3. [`notebooks/03_forecast_cells.ipynb`](notebooks/03_forecast_cells.ipynb):
    plots forecasts against measured trajectories for the test cells of one fold.
 
@@ -143,7 +163,9 @@ python scripts/cloud/vast_fleet.py run scripts/cloud/fleets/decayformer_patience
 BatteryMFormer, IC2ML and CPMLP are run with the implementations and recipes
 released in BatteryMFormer's repository, fetched at commit `febe174`; their code
 is not included here. BatteryMFormer uses its own per-fold tuned configuration,
-and IC2ML and CPMLP their fixed recipes; every baseline uses the fold's own seed.
+and IC2ML and CPMLP their fixed recipes (at most 250 epochs, patience 50, against 300
+and 30 for DecayFormer and BatteryMFormer). Every baseline uses the fold's own seed, or
+`SEED=1`, `2`, `3` for the three-seed table.
 
 ```bash
 FOLD=Li_ion/seed2024 GPUS=0,1 bash baselines/train_batterymformer.sh

@@ -21,7 +21,7 @@ Repository = "https://github.com/ShreyPatel1311/DecayFormer"
 Weights = "https://huggingface.co/Godseye1311/DecayFormer"
 
 [project.optional-dependencies]
-notebooks = ["jupyter", "matplotlib", "pandas"]
+notebooks = ["jupyter", "matplotlib", "pandas", "scipy"]
 dev = ["pytest"]
 
 [tool.setuptools.packages.find]
